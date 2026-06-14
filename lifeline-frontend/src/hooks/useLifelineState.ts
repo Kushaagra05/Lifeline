@@ -3,6 +3,7 @@ import { LifelineState, CityNode, CityEdge, Agent, LogEvent } from '@/types';
 import { mockState } from '@/lib/mockData';
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || '';
+console.log("API_BASE =", API_BASE);
 
 // Maps backend node IDs to display labels and types
 const nodeMetaMap: Record<string, { label: string; type: CityNode['type']; x: number; y: number }> = {

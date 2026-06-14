@@ -7,8 +7,14 @@ from route_engine import calculate_routes
 from allocation_engine import calculate_priorities
 from decision_engine import generate_agent_decisions
 from metrics_engine import calculate_metrics
+from hardware_controller import (
+    connect_hardware,
+    send_alert
+)
 
 app = FastAPI()
+
+connect_hardware()
 
 app.add_middleware(
     CORSMiddleware,
@@ -84,6 +90,13 @@ def trigger_disaster(disaster_type: str = "flood") -> dict:
     }
     
     # Get disaster configuration, default to flood if invalid type provided
+    # Frontend aliases
+    if disaster_type == "bridge":
+        disaster_type = "bridge_collapse"
+
+    elif disaster_type == "supply":
+        disaster_type = "supply_chain_disruption"
+
     if disaster_type not in disaster_roads:
         disaster_type = "flood"
     
@@ -91,6 +104,18 @@ def trigger_disaster(disaster_type: str = "flood") -> dict:
     
     # Activate disaster mode
     activate_disaster()
+    send_alert(disaster_type)
+
+    # Hardware integration
+
+    if disaster_type == "flood":
+        send_alert("FLOOD")
+
+    elif disaster_type == "bridge_collapse":
+        send_alert("BRIDGE")
+
+    elif disaster_type == "supply_chain_disruption":
+        send_alert("SUPPLY")
     
     # Block affected roads based on disaster type
     for road in disaster_config["roads"]:
@@ -174,6 +199,8 @@ def reset_simulation() -> dict:
     # Reset all agents back to status="active"
     for agent in get_agents():
         update_agent_status(agent["id"], "active")
+
+    send_alert("NORMAL")
     
     # Return success message
     return {
@@ -240,11 +267,35 @@ def get_simulation_status() -> dict:
     }
 
 @app.post("/hardware/alert")
-def hardware_alert(message: str = "FLOOD WARNING"):
+def hardware_alert(alert_type: str):
 
-    add_event(f"[HARDWARE] Speaker Alert Broadcasted: {message}")
+    success = send_alert(alert_type)
+
+    add_event(
+        f"[HARDWARE] {alert_type} broadcasted"
+    )
 
     return {
-        "status": "alert_sent",
-        "message": message
+        "success": success,
+        "alert": alert_type
     }
+
+@app.get("/test/flood")
+def test_flood():
+    send_alert("FLOOD")
+    return {"status": "sent"}
+
+@app.get("/test/bridge")
+def test_bridge():
+    send_alert("BRIDGE")
+    return {"status": "sent"}
+
+@app.get("/test/supply")
+def test_supply():
+    send_alert("SUPPLY")
+    return {"status": "sent"}
+
+@app.get("/test/normal")
+def test_normal():
+    send_alert("NORMAL")
+    return {"status": "sent"}
