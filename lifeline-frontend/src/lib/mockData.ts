@@ -7,8 +7,8 @@ export const mockState: LifelineState = {
     label: 'Hospital',
     type: 'hospital',
     status: 'active',
-    x: 160,
-    y: 120,
+    x: 270,
+    y: 140
   },
 
   {
@@ -16,26 +16,17 @@ export const mockState: LifelineState = {
     label: 'Command Center',
     type: 'command',
     status: 'active',
-    x: 560,
-    y: 120,
+    x: 685,
+    y: 440
   },
 
   {
     id: 'camp-a',
-    label: 'Camp',
+    label: 'Camp Alpha',
     type: 'camp',
     status: 'active',
-    x: 780,
-    y: 120,
-  },
-
-  {
-    id: 'wh-b',
-    label: 'Warehouse B',
-    type: 'warehouse',
-    status: 'active',
-    x: 1180,
-    y: 120,
+    x: 825,
+    y: 135
   },
 
   {
@@ -43,17 +34,8 @@ export const mockState: LifelineState = {
     label: 'Camp Beta',
     type: 'camp',
     status: 'warning',
-    x: 1220,
-    y: 320,
-  },
-
-  {
-    id: 'depot-a',
-    label: 'Depot A',
-    type: 'depot',
-    status: 'active',
-    x: 260,
-    y: 620,
+    x: 1020,
+    y: 465
   },
 
   {
@@ -61,8 +43,26 @@ export const mockState: LifelineState = {
     label: 'Warehouse A',
     type: 'warehouse',
     status: 'active',
-    x: 650,
-    y: 620,
+    x: 300,
+    y: 300
+  },
+
+  {
+    id: 'wh-b',
+    label: 'Warehouse B',
+    type: 'warehouse',
+    status: 'active',
+    x: 1120,
+    y: 220
+  },
+
+  {
+    id: 'depot-a',
+    label: 'Depot A',
+    type: 'depot',
+    status: 'active',
+    x: 520,
+    y: 480
   },
 
   {
@@ -70,21 +70,81 @@ export const mockState: LifelineState = {
     label: 'Depot B',
     type: 'depot',
     status: 'active',
-    x: 1220,
-    y: 620,
-  },
+    x: 800,
+    y: 480
+  }
 ],
   edges: [
-    { id: 'e1', source: 'wh-a', target: 'camp-a', status: 'active' },
-    { id: 'e2', source: 'wh-a', target: 'depot-a', status: 'active' },
-    { id: 'e3', source: 'wh-b', target: 'camp-b', status: 'active' },
-    { id: 'e4', source: 'wh-b', target: 'depot-b', status: 'active' },
-    { id: 'e5', source: 'depot-a', target: 'hospital', status: 'active' },
-    { id: 'e6', source: 'depot-b', target: 'hospital', status: 'active' },
-    { id: 'e7', source: 'cmd', target: 'depot-a', status: 'active' },
-    { id: 'e8', source: 'cmd', target: 'depot-b', status: 'active' },
-    { id: 'e9', source: 'wh-a', target: 'camp-b', status: 'alternative' },
-  ],
+  {
+    id: 'e1',
+    source: 'wh-a',
+    target: 'camp-a',
+    status: 'active'
+  },
+
+  {
+    id: 'e2',
+    source: 'wh-a',
+    target: 'depot-a',
+    status: 'active'
+  },
+
+  {
+    id: 'e3',
+    source: 'wh-b',
+    target: 'camp-b',
+    status: 'active'
+  },
+
+  {
+    id: 'e4',
+    source: 'wh-b',
+    target: 'depot-b',
+    status: 'active'
+  },
+
+  {
+    id: 'e5',
+    source: 'depot-a',
+    target: 'hospital',
+    status: 'active'
+  },
+
+  {
+    id: 'e6',
+    source: 'depot-b',
+    target: 'hospital',
+    status: 'active'
+  },
+
+  {
+    id: 'e7',
+    source: 'cmd',
+    target: 'depot-a',
+    status: 'active'
+  },
+
+  {
+    id: 'e8',
+    source: 'cmd',
+    target: 'depot-b',
+    status: 'active'
+  },
+
+  {
+    id: 'e9',
+    source: 'cmd',
+    target: 'camp-a',
+    status: 'active'
+  },
+
+  {
+    id: 'e10',
+    source: 'cmd',
+    target: 'camp-b',
+    status: 'active'
+  }
+],
   agents: [
     { id: 'v1', name: 'Vehicle 1', type: 'vehicle', location: 'Warehouse A', destination: 'Camp Alpha', mission: 'Supply delivery', status: 'active' },
     { id: 'v2', name: 'Vehicle 2', type: 'vehicle', location: 'Depot B', destination: 'Camp Beta', mission: 'Rerouting via WH-A', status: 'rerouting' },

@@ -201,7 +201,7 @@ export default function CityMapDashboard({
             )}
 
             <div
-  className="relative flex w-[120px] items-center gap-2 rounded-lg border border-[rgba(255,255,255,0.18)] bg-white px-2 py-2 shadow-md"
+  className="relative flex w-[100px] items-center gap-2 rounded-lg border border-[rgba(255,255,255,0.18)] bg-[rgba(15,23,42,0.92)] px-2 py-2 shadow-md"
   style={{ borderLeft: `4px solid ${meta.tint}` }}
             >
               <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md" style={{ color: meta.tint, background: 'rgba(15,19,24,0.04)' }}>
@@ -209,8 +209,8 @@ export default function CityMapDashboard({
               </span>
 
               <div className="min-w-0 flex-1">
-                <div className="truncate text-[11px] font-semibold text-slate-900">{node.label}</div>
-                <div className="text-[8px] uppercase text-slate-500">{meta.label}</div>
+                <div className="truncate text-[10px] font-semibold text-white">{node.label}</div>
+                <div className="text-[8px] uppercase text-slate-300">{meta.label}</div>
                 {/* {nodeVehicles.length > 0 && (
                   <div className="mt-2 flex flex-wrap gap-1">
                     {nodeVehicles.slice(0, 2).map(entry => (
