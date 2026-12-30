@@ -1,6 +1,6 @@
 # 🚨 Lifeline: Autonomous Disaster Response & Community Alert Network
 
-Lifeline is an end-to-end disaster response platform that coordinates dynamic logistics routing, resource allocation, operational fleet management, and hardware-based community alerting during emergency scenarios.
+Lifeline is an end-to-end disaster response platform developed during a hackathon (FAR AWAY 2026) that coordinates dynamic logistics routing, resource allocation, operational fleet management, and hardware-based community alerting during emergency scenarios.
 
 Instead of functioning solely as a passive monitoring dashboard, Lifeline evaluates active disaster conditions—such as floods, bridge collapses, and supply chain disruptions—to prioritize affected zones, recalculate blocked routes, assign emergency response agents, and broadcast last-mile alerts to physical hardware nodes.
 
